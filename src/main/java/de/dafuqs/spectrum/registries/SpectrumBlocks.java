@@ -1213,7 +1213,7 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.ofFullCopy(DEEPSLATE_IRON_ORE);
 	}
 	
-	private static BlockBehaviour.Properties blackslagOre() {
+	public static BlockBehaviour.Properties blackslagOre() {
 		return BlockBehaviour.Properties.ofFullCopy(BLACKSLAG.get()).strength(BLACKSLAG_HARDNESS * 1.5F, BLACKSLAG_RESISTANCE * 2F).requiresCorrectToolForDrops();
 	}
 	

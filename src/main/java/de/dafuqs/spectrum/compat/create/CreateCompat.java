@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.core.*;
 import net.minecraft.data.models.model.*;
 import net.minecraft.resources.*;
+import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -33,6 +34,7 @@ public class CreateCompat extends SpectrumIntegrationPacks.ModIntegrationPack {
 	public static DeferredBlock<SpectrumClusterBlock> LARGE_ZINC_BUD = SpectrumBlocks.register(cluster(blockWithItem("large_zinc_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ZINC_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
 	public static DeferredBlock<SpectrumClusterBlock> ZINC_CLUSTER = SpectrumBlocks.register(cluster(blockWithItem("zinc_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ZINC_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
 	public static DeferredBlock<Block> PURE_ZINC_BLOCK = SpectrumBlocks.register(simple(blockWithItem("pure_zinc_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)))));
+	public static DeferredBlock<Block> BLACKSLAG_ZINC_ORE = SpectrumBlocks.register(singleton(blockWithItem("blackslag_zinc_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre())), TexturedModel.COLUMN_ALT));
 	
 	@Override
 	public void register(IEventBus modBus) {
@@ -49,6 +51,9 @@ public class CreateCompat extends SpectrumIntegrationPacks.ModIntegrationPack {
 			event.getItemDisplayBuilder().accept(LARGE_ZINC_BUD);
 			event.getItemDisplayBuilder().accept(ZINC_CLUSTER);
 			event.getItemDisplayBuilder().accept(PURE_ZINC_BLOCK);
+		}
+		if (subGroupId.equals(ItemGroupIDs.SUBTAB_RESOURCES)) {
+			event.getItemDisplayBuilder().accept(BLACKSLAG_ZINC_ORE);
 		}
 	}
 	

@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#spectrum:in_deeper_down",
+  "features": "spectrum:compat/create_zinc_ore",
+  "step": "underground_ores"
+}
