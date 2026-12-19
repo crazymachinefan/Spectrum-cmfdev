@@ -1,0 +1,27 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spectrum:blackslag_zinc_ore"
+    }
+  ],
+  "processing_time": 450,
+  "results": [
+    {
+      "count": 3,
+      "id": "create:crushed_raw_zinc"
+    },
+    {
+      "chance": 0.125,
+      "id": "create:crushed_raw_zinc"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "spectrum:cobbled_blackslag"
+    }
+  ]
+}
